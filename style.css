@@ -1,0 +1,319 @@
+@font-face {
+  font-family: Space;
+  src: url("media/SpaceGrotesk_400Regular.ttf");
+}
+
+body {
+  background: #0c090b;
+  color: #fff6ef;
+  font-family: Space, sans-serif;
+}
+
+a:link, a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover, a:focus-visible {
+  color: #ff94b6;
+}
+
+a:active {
+  color: white;
+}
+
+/* homepage */
+
+.home h1 {
+  font-size: 1rem;
+} 
+
+.home {
+  min-height: 100vh;
+}
+
+.home header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  padding: 2vh 2vw;
+}
+
+.home main {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+}
+
+.vinyl {
+  position: absolute;
+  width: 90vh;
+  height: auto;
+  left: 0;
+  top: 50%;
+  translate: -50% -50%;
+  animation: spin 32s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.needle {
+  position: absolute;
+  height: 53vh;
+  width: auto;
+  left: 22vh;
+  top: 0;
+  transform: rotate(10deg);
+}
+
+.home section p {
+  position: absolute;
+  bottom: 2vh;
+  left: 5vw;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #ff94b6;
+}
+
+.home section {
+  grid-column: 2;
+}
+
+.home h2 {
+  color: #ff94b6;
+  font-size: 1rem;
+  padding-bottom: 15px;
+}
+
+small {
+  color: #ff94b6;
+  font-size: 0.85rem;
+}
+
+.home nav {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.home nav a {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 2.8vw;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.home nav a:hover,
+.home nav a:focus-visible {
+  opacity: 1;
+}
+
+
+/* project pages */
+
+.project header {
+  display: grid;
+  grid-template-columns: 65% 35%;
+  align-items: center;
+  position: relative;
+  min-height: 90vh;
+  padding: 5vw;
+  margin-top: -10vh;
+  overflow: hidden;
+}
+
+.project small {
+  color: #ff94b6;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.project h1 {
+  font-size: 8vw;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+  margin: 30px 0;
+}
+
+.project p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #c4bdc0;
+}
+
+a.home-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 30px;
+  border: 1px solid #ff94b6;
+  border-radius: 30px;
+  color: #ff94b6;
+  font-size: 0.85rem;
+}
+
+.home-button:hover {
+  background: #ff94b6;
+  color: #0c090b;
+}
+
+.vinyl2 {
+  position: absolute;
+  width: 90vh;
+  height: auto;
+  right: 0;
+  top: 50%;
+  translate: 50% -50%;
+  animation: spin 32s linear infinite;
+}
+
+.project main {
+  margin: 8vh 5vw;
+}
+
+.project h2 {
+  color: #ff94b6;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  margin: 20px 0;
+}
+
+.project main p {
+  max-width: 90ch;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.project main a {
+  display: block;
+  text-align: center;
+  margin-top: 30px;
+  color: #ff94b6;
+}
+
+.project footer {
+  text-align: right;
+  padding: 3vh 5vw;
+}
+
+a.next-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 30px;
+  border: 1px solid #ff94b6;
+  border-radius: 30px;
+  color: #ff94b6;
+  font-size: 0.85rem;
+}
+
+.next-button:hover {
+  background: #ff94b6;
+  color: #0c090b;
+}
+
+
+/* music notes cursor */
+
+.note {
+  position: fixed;
+  color: #ff94b6;
+  font-size: 18px;
+  pointer-events: none;
+  animation: float 1.5s forwards;
+}
+
+@keyframes float {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-60px) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* media query homepage */
+
+@media (max-width: 740px) {
+
+  .home main {
+    grid-template-columns: 1fr;
+  }
+
+  .home section {
+    grid-column: 1;
+    margin: 35vh 5vw 0;
+  }
+
+  .home h1 {
+    display: none;
+  }
+
+ .home h2 {
+    text-align: center;
+  }
+  .vinyl {
+    width: 70vw;
+    left: 50%;
+    top: 20%;
+  }
+
+  .needle {
+    height: 40vw;
+    left: 63%;
+  }
+
+  .home nav a {
+    font-size: 5vw;
+  }
+
+}
+
+/* media query project pages */
+
+@media (max-width: 740px) {
+
+  .project header {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    margin-top: 0;
+    padding-top: 45vw;
+  }
+
+  .vinyl2 {
+    width: 75vw;
+    right: 50%;
+    top: 0;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+
